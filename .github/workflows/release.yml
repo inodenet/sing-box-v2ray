@@ -106,7 +106,7 @@ jobs:
           openwrt_script="${HOME}/cronet-go/naiveproxy/src/get-openwrt.sh"
 
           # Add HTTP error handling, redirects, and retries.
-          sed -i 's#curl \\$SDK_URL#curl -fL --retry 3 --retry-all-errors --retry-delay 2 "\$SDK_URL"#g' "${openwrt_script}"
+          sed -i 's#curl \$SDK_URL#curl -fL --retry 3 --retry-all-errors --retry-delay 2 "\$SDK_URL"#g' "${openwrt_script}"
           grep -Fq 'curl -fL --retry 3 --retry-all-errors' "${openwrt_script}"
 
           (
@@ -121,8 +121,8 @@ jobs:
             if ! download_toolchain; then
               echo "::warning::download-toolchain failed; retrying via archive.openwrt.org"
 
-              sed -i 's#https://downloads\\.openwrt\\.org/releases/#https://archive.openwrt.org/releases/#g' "${openwrt_script}"
-              grep -q 'archive\\.openwrt\\.org/releases/' "${openwrt_script}"
+              sed -i 's#https://downloads\.openwrt\.org/releases/#https://archive.openwrt.org/releases/#g' "${openwrt_script}"
+              grep -q 'archive\.openwrt\.org/releases/' "${openwrt_script}"
 
               download_toolchain
             fi
